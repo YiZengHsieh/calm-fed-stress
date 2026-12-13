@@ -1,0 +1,12 @@
+quantity,value
+cardiac,288000.0
+slow_each,44640.0
+gate,2112.0
+head,544.0
+total,424576.0
+E_inf_uJ_low,1.698304
+E_inf_uJ_high,5.094912
+latency_ms,13.268
+inference_params,13170.0
+upload_bits_full_int8,172944.0
+upload_bits_gate_head_int8,8848.0

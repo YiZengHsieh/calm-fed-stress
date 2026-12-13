@@ -1,0 +1,172 @@
+{"subjects": 34, "windows": 10784, "stress_fraction": 0.3259458456973294, "train": ["S02", "S03", "S05", "S06", "S07", "S08", "S10", "S11", "S14", "S15", "S17", "S20", "S23", "S24", "S26", "S29", "S30", "S31", "S32", "S34"], "val": ["S09", "S16", "S21", "S25"], "test": ["S04", "S12", "S13", "S18", "S19", "S22", "S27", "S28", "S33", "S35"], "test_windows": 3194, "rounds": 30}
+== handcrafted features
+/usr/local/lib/python3.13/dist-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/neural_network/_multilayer_perceptron.py:783: ConvergenceWarning: Stochastic Optimizer: Maximum iterations (500) reached and the optimization hasn't converged yet.
+  warnings.warn(
+                      Method  Setting       Acc      BAcc        F1     AUROC
+0   HC + Logistic regression  central  0.741703  0.740895  0.724460  0.813538
+1                   HC + LDA  central  0.755479  0.652681  0.662109  0.815936
+2             HC + SVM (RBF)  central  0.730119  0.657249  0.666163  0.778275
+3            HC + k-NN (k=9)  central  0.693801  0.623903  0.629102  0.692645
+4         HC + Decision tree  central  0.706951  0.645308  0.651090  0.741613
+5         HC + Random forest  central  0.751722  0.667310  0.679155  0.788540
+6           HC + Extra trees  central  0.734502  0.632482  0.637858  0.795431
+7     HC + Gradient boosting  central  0.749217  0.661190  0.672355  0.798373
+8              HC + AdaBoost  central  0.762054  0.684482  0.697886  0.807452
+9           HC + Gaussian NB  central  0.731684  0.633435  0.639522  0.778163
+10          HC + MLP (64-32)  central  0.700376  0.638024  0.643368  0.710881
+== central CNN and local-only
+== Phase I: calm
+    ssl round 10/30
+    ssl round 20/30
+    ssl round 30/30
+== Phase I: simclr
+    ssl round 10/30
+    ssl round 20/30
+    ssl round 30/30
+== Phase I: cross
+    ssl round 10/30
+    ssl round 20/30
+    ssl round 30/30
+== Phase II
+  FedAvg
+    sup round 10/30 val AUROC best 0.773
+    sup round 20/30 val AUROC best 0.773
+    sup round 30/30 val AUROC best 0.773
+  FedProx
+    sup round 10/30 val AUROC best 0.772
+    sup round 20/30 val AUROC best 0.772
+    sup round 30/30 val AUROC best 0.772
+  FedAvg + SimCLR-FL
+    sup round 10/30 val AUROC best 0.700
+    sup round 20/30 val AUROC best 0.705
+    sup round 30/30 val AUROC best 0.721
+  FedProx + cross-modal only
+    sup round 10/30 val AUROC best 0.686
+    sup round 20/30 val AUROC best 0.719
+    sup round 30/30 val AUROC best 0.720
+  CALM-Fed, concat fusion
+    sup round 10/30 val AUROC best 0.701
+    sup round 20/30 val AUROC best 0.709
+    sup round 30/30 val AUROC best 0.723
+  CALM-Fed, mean fusion
+    sup round 10/30 val AUROC best 0.738
+    sup round 20/30 val AUROC best 0.738
+    sup round 30/30 val AUROC best 0.738
+  CALM-Fed, frozen encoder
+    sup round 10/30 val AUROC best 0.717
+    sup round 20/30 val AUROC best 0.723
+    sup round 30/30 val AUROC best 0.727
+  CALM-Fed (proposed, full FT)
+    sup round 10/30 val AUROC best 0.753
+    sup round 20/30 val AUROC best 0.753
+    sup round 30/30 val AUROC best 0.753
+== seeds
+    sup round 10/30 val AUROC best 0.773
+    sup round 20/30 val AUROC best 0.773
+    sup round 30/30 val AUROC best 0.773
+    sup round 10/30 val AUROC best 0.710
+    sup round 20/30 val AUROC best 0.712
+    sup round 30/30 val AUROC best 0.712
+    sup round 10/30 val AUROC best 0.756
+    sup round 20/30 val AUROC best 0.756
+    sup round 30/30 val AUROC best 0.756
+    sup round 10/30 val AUROC best 0.772
+    sup round 20/30 val AUROC best 0.772
+    sup round 30/30 val AUROC best 0.772
+    sup round 10/30 val AUROC best 0.710
+    sup round 20/30 val AUROC best 0.713
+    sup round 30/30 val AUROC best 0.713
+    sup round 10/30 val AUROC best 0.756
+    sup round 20/30 val AUROC best 0.756
+    sup round 30/30 val AUROC best 0.756
+    sup round 10/30 val AUROC best 0.700
+    sup round 20/30 val AUROC best 0.705
+    sup round 30/30 val AUROC best 0.721
+    sup round 10/30 val AUROC best 0.726
+    sup round 20/30 val AUROC best 0.726
+    sup round 30/30 val AUROC best 0.726
+    sup round 10/30 val AUROC best 0.720
+    sup round 20/30 val AUROC best 0.724
+    sup round 30/30 val AUROC best 0.724
+    sup round 10/30 val AUROC best 0.753
+    sup round 20/30 val AUROC best 0.753
+    sup round 30/30 val AUROC best 0.753
+    sup round 10/30 val AUROC best 0.695
+    sup round 20/30 val AUROC best 0.704
+    sup round 30/30 val AUROC best 0.706
+    sup round 10/30 val AUROC best 0.721
+    sup round 20/30 val AUROC best 0.723
+    sup round 30/30 val AUROC best 0.723
+== linear probes
+== modality ablation
+== quantisation
+== Dirichlet label skew
+    sup round 10/30 val AUROC best 0.758
+    sup round 20/30 val AUROC best 0.758
+    sup round 30/30 val AUROC best 0.758
+    sup round 10/30 val AUROC best 0.792
+    sup round 20/30 val AUROC best 0.792
+    sup round 30/30 val AUROC best 0.792
+    sup round 10/30 val AUROC best 0.752
+    sup round 20/30 val AUROC best 0.752
+    sup round 30/30 val AUROC best 0.752
+    sup round 10/30 val AUROC best 0.768
+    sup round 20/30 val AUROC best 0.768
+    sup round 30/30 val AUROC best 0.768
+    sup round 10/30 val AUROC best 0.765
+    sup round 20/30 val AUROC best 0.765
+    sup round 30/30 val AUROC best 0.765
+    sup round 10/30 val AUROC best 0.774
+    sup round 20/30 val AUROC best 0.774
+    sup round 30/30 val AUROC best 0.774
+== label efficiency
+    sup round 10/30 val AUROC best 0.729
+    sup round 20/30 val AUROC best 0.729
+    sup round 30/30 val AUROC best 0.729
+    sup round 10/30 val AUROC best 0.618
+    sup round 20/30 val AUROC best 0.618
+    sup round 30/30 val AUROC best 0.618
+    sup round 10/30 val AUROC best 0.778
+    sup round 20/30 val AUROC best 0.778
+    sup round 30/30 val AUROC best 0.778
+    sup round 10/30 val AUROC best 0.783
+    sup round 20/30 val AUROC best 0.783
+    sup round 30/30 val AUROC best 0.783
+    sup round 10/30 val AUROC best 0.771
+    sup round 20/30 val AUROC best 0.771
+    sup round 30/30 val AUROC best 0.771
+    sup round 10/30 val AUROC best 0.736
+    sup round 20/30 val AUROC best 0.736
+    sup round 30/30 val AUROC best 0.736
+    sup round 10/30 val AUROC best 0.787
+    sup round 20/30 val AUROC best 0.787
+    sup round 30/30 val AUROC best 0.787
+    sup round 10/30 val AUROC best 0.774
+    sup round 20/30 val AUROC best 0.774
+    sup round 30/30 val AUROC best 0.774
+== NeuroKit2 proxy
+                             Method  Setting       Acc      BAcc        F1     AUROC
+0          HC + Logistic regression  central  0.741703  0.740895  0.724460  0.813538
+1                          HC + LDA  central  0.755479  0.652681  0.662109  0.815936
+2                    HC + SVM (RBF)  central  0.730119  0.657249  0.666163  0.778275
+3                   HC + k-NN (k=9)  central  0.693801  0.623903  0.629102  0.692645
+4                HC + Decision tree  central  0.706951  0.645308  0.651090  0.741613
+5                HC + Random forest  central  0.751722  0.667310  0.679155  0.788540
+6                  HC + Extra trees  central  0.734502  0.632482  0.637858  0.795431
+7            HC + Gradient boosting  central  0.749217  0.661190  0.672355  0.798373
+8                     HC + AdaBoost  central  0.762054  0.684482  0.697886  0.807452
+9                  HC + Gaussian NB  central  0.731684  0.633435  0.639522  0.778163
+10                 HC + MLP (64-32)  central  0.700376  0.638024  0.643368  0.710881
+11            1-D CNN, gated fusion  central  0.752974  0.732840  0.727590  0.787438
+12  1-D CNN, local only (mean of 8)    local  0.555651  0.555084  0.444450  0.686640
+13                           FedAvg       FL  0.667188  0.500000  0.400188  0.607304
+14                          FedProx       FL  0.667188  0.500000  0.400188  0.606735
+15               FedAvg + SimCLR-FL       FL  0.740451  0.704596  0.705882  0.779603
+16       FedProx + cross-modal only       FL  0.726675  0.682957  0.686208  0.776390
+17          CALM-Fed, concat fusion       FL  0.737946  0.702954  0.703761  0.773816
+18            CALM-Fed, mean fusion       FL  0.668441  0.503296  0.409532  0.695557
+19         CALM-Fed, frozen encoder       FL  0.658109  0.686263  0.650738  0.745858
+20     CALM-Fed (proposed, full FT)       FL  0.669067  0.504237  0.411515  0.701996
+done
